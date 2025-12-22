@@ -10,6 +10,7 @@ on:
     branches: [ main ]
 
 jobs:
+  #Job 1: Testen
   test:
     runs-on: ubuntu-latest
     
@@ -34,7 +35,17 @@ jobs:
       
       - name: What is my Public IP?
         run: curl ifconfig.io
-
+  #Job 2: Bouwen en wachten op test as depen
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      -name: Checkout code
+        uses: actions/checkout@v4
+      - name: Build docker image
+        run: docker build -t nodejs-app-les5:${{ github.sha }} .
+  
+  
   # TODO: Voeg build job toe
   # build:
   #   needs: test
