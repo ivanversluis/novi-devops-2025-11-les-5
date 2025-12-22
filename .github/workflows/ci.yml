@@ -31,6 +31,9 @@ jobs:
 
       - name: Run tests
         run: npm test
+      
+      - name: What is my Public IP?
+        run: curl ifconfig.io
 
   # TODO: Voeg build job toe
   # build:
