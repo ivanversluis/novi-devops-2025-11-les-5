@@ -40,8 +40,14 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        
       - name: Build docker image
-        run: docker build -t nodejs-app-les5:${{ github.sha }} .
+        run: |
+          docker build -t ghcr.io/${{ github.actor}}/${{ github.repository}}/:${{ github.sha }} .
+          docker tag ghcr.io/${{ github.actor}}/${{ github.repository}}/:${{ github.sha }} ghcr.io/${{ github.actor}}/${{ github.repository}}/:latest
+
+      - name: List immages
+        run: docker images
   
 
   # TODO: Voeg build job toe
