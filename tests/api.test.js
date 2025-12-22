@@ -18,9 +18,9 @@ describe('API Endpoints', () => {
     });
   });
 
-  describe('GET /health', () => {
+  describe('GET /health1', () => {
     test('returns health status', async () => {
-      const res = await request(app).get('/health');
+      const res = await request(app).get('/health1');
       
       expect(res.statusCode).toBe(200);
       expect(res.body.status).toBe('healthy');
