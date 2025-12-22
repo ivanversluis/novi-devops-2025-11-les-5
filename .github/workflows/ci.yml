@@ -40,11 +40,11 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-        
+
       - name: Build docker image
         run: |
-          docker build -t ghcr.io/${{ github.actor}}/${{ github.repository}}/:${{ github.sha }} .
-          docker tag ghcr.io/${{ github.actor}}/${{ github.repository}}/:${{ github.sha }} ghcr.io/${{ github.actor}}/${{ github.repository}}/:latest
+          docker build -t ghcr.io/${{ github.repository}}/:${{ github.sha }} .
+          docker tag ghcr.io/${{ github.repository}}/:${{ github.sha }} ghcr.io/${{ github.repository}}/:latest
 
       - name: List immages
         run: docker images
