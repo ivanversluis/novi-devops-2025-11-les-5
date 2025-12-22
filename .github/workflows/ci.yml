@@ -33,11 +33,6 @@ jobs:
       - name: Run tests
         run: npm test
       
-      - name: What is my Public IP?
-        run: curl ifconfig.io
-      
-      - name: Echo my repository secret
-        run: echo ${{ secrets.IVAN}}  
   #Job 2: Bouwen en wachten op test as depen
   build:
     needs: test

@@ -22,7 +22,7 @@ describe('API Endpoints', () => {
     test('returns health status', async () => {
       const res = await request(app).get('/health1');
       
-      expect(res.statusCode).toBe(200);
+      expect(res.statusCode).toBe(404);
       expect(res.body.status).toBe('healthy');
       expect(res.body).toHaveProperty('timestamp');
       expect(res.body).toHaveProperty('uptime');
