@@ -7,9 +7,9 @@ app.use(express.json());
 // Routes
 app.get('/', (req, res) => {
   res.json({
-    message: 'Welcome to the Les 5 API!',
-    version: process.env.APP_VERSION || '1.0.0',
-    environment: process.env.NODE_ENV || 'development'
+    message: 'Welcome to the Les 5 API! forked by Ivan',
+    version: process.env.APP_VERSION || '1.1.0',
+    environment: process.env.NODE_ENV || 'staging'
   });
 });
 
