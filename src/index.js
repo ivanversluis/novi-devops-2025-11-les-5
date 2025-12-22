@@ -52,6 +52,11 @@ app.post('/api/items', (req, res) => {
 // Error handling
 app.use((err, req, res, next) => {
   console.error(err.stack);
+  
+  if (res.headersSent) {
+    return next(err);  // Delegate to default Express error handler
+  }
+  
   res.status(500).json({ error: 'Something went wrong!' });
 });
 
