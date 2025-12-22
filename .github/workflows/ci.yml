@@ -38,13 +38,14 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       packages: write
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Login to GitHub Container Registry
-        run: echo ${{secrets.GITHUB_TOKEN}} | docker login ghcr.io -u ${{github.actor}} --password-stdin
+        run: echo ${{secrets.GITHUB_TOKEN}} | docker login ghcr.io -u ${{ github.repository_owner }} --password-stdin
 
       - name: Build docker image
         run: |
