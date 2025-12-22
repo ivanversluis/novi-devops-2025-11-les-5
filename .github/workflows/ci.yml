@@ -37,9 +37,15 @@ jobs:
   build:
     needs: test
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Login to GitHub Container Registry
+        run: echo ${{secrets.GITHUB_TOKEN}} | docker login ghcr.io -u ${{github.actor}} --password-stdin
 
       - name: Build docker image
         run: |
@@ -49,6 +55,10 @@ jobs:
       - name: List immages
         run: docker images
   
+      - name: push to GHCR
+        run: |
+          docker push ghcr.io/${{ github.repository}}:${{ github.sha }}
+          docker push ghcr.io/${{ github.repository}}:latest
 
   # TODO: Voeg build job toe
   # build:
