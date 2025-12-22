@@ -38,7 +38,6 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     permissions:
-      contents: read
       packages: write
     steps:
       - name: Checkout code
@@ -52,7 +51,7 @@ jobs:
           docker build -t ghcr.io/${{ github.repository}}:${{ github.sha }} .
           docker tag ghcr.io/${{ github.repository}}:${{ github.sha }} ghcr.io/${{ github.repository}}:latest
 
-      - name: List immages
+      - name: List build images
         run: docker images
   
       - name: push to GHCR
