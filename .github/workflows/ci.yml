@@ -55,7 +55,7 @@ jobs:
       - name: List build images
         run: docker images
   
-      - name: push to GHCR 1
+      - name: push to GHCR ..
         run: |
           docker push ghcr.io/${{ github.repository}}:${{ github.sha }}
           docker push ghcr.io/${{ github.repository}}:latest
